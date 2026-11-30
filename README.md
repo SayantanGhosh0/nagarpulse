@@ -4,7 +4,7 @@
 
 > Build 2036 Hackathon · **Frontier 06 – The Rise of New India** (civic governance & clean urban infrastructure, starting with Indore) × **Frontier 01 – Applied AI & Agentic Intelligence**
 
-🔗 **Live demo:** https://sayantanghosh0.github.io/nagarpulse/ · 🎬 **[Demo video (captioned)](https://sayantanghosh0.github.io/nagarpulse/docs/demo/nagarpulse-demo.webm)** · 📊 [Benchmark report](benchmark/RESULTS.md) · 🗺️ Diagrams: [architecture](docs/diagrams/architecture.png) · [process flow](docs/diagrams/process-flow.png) · [use case](docs/diagrams/use-case.png)
+🔗 **Live demo:** https://sayantanghosh0.github.io/nagarpulse/ · 🎬 **[Demo video (narrated, 1080p)](https://sayantanghosh0.github.io/nagarpulse/docs/demo/nagarpulse-demo.webm)** · 📊 [Benchmark report](benchmark/RESULTS.md) · 🗺️ Diagrams: [architecture](docs/diagrams/architecture.png) · [process flow](docs/diagrams/process-flow.png) · [use case](docs/diagrams/use-case.png)
 
 ![Citizen reports an open manhole in Hindi; seven agents triage it in ~9 ms](docs/screenshots/01-citizen-hindi-open-manhole.png)
 
@@ -116,7 +116,7 @@ The test set was written **independently of the training corpus**, by a separate
 - **Frontend:** vanilla JavaScript ES modules (no build step), Tailwind CSS, Leaflet + OpenStreetMap, Chart.js (diagrams are HTML/CSS rendered to PNG with Playwright)
 - **AI / ML (on-device):** custom multinomial Naive Bayes over word, bigram and char-n-gram features; a multilingual lexicon ensemble; rule- and geo-based agents; Web Speech API for Hindi/English voice
 - **Data and APIs:** Open-Meteo forecast API (free, no key); optional BYOK LLM (Gemini or OpenAI-compatible)
-- **Tooling:** Node.js benchmark harness, Playwright (screenshots and demo video)
+- **Tooling:** Node.js benchmark harness, Playwright + Chrome DevTools screencast + ffmpeg (screenshots and the narrated 1080p demo video, with a macOS `say` voice-over)
 - **Hosting:** GitHub Pages (static, zero servers). In production the same agents run as stateless edge functions behind a WhatsApp Business API webhook.
 
 ## Run locally
@@ -127,7 +127,7 @@ npm start            # python3 -m http.server 8080  → open http://localhost:80
 npm run bench        # regenerate benchmark/results.json + RESULTS.md
 npm i && npm run capture   # optional: screenshots via Playwright + local Chrome (server must be running)
 npm run diagrams           # optional: render docs/diagrams.html → PNG
-npx playwright-core install ffmpeg && npm run demo   # optional: record the captioned demo video
+pip3 install imageio-ffmpeg && FFMPEG=$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())') npm run demo   # optional: re-record the narrated 1080p demo (macOS voice-over)
 ```
 No build step, no API keys and no backend are needed.
 
