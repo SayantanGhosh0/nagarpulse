@@ -1,0 +1,17 @@
+{
+  "name": "nagarpulse",
+  "version": "1.0.0",
+  "description": "NagarPulse: multilingual multi-agent AI for civic complaint triage, de-duplication, prioritisation and routing (Indore). Runs fully in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "bench": "node benchmark/run.mjs",
+    "capture": "node scripts/capture.mjs",
+    "demo": "node scripts/record-demo.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.48.2"
+  }
+}

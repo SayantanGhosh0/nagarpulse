@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NagarPulse · Agentic civic intelligence for Indore</title>
+  <meta name="description" content="NagarPulse: a multilingual multi-agent AI that triages, de-duplicates, prioritises and routes civic complaints for Indore Municipal Corporation. Runs fully in the browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <header class="bg-slate-900 text-white sticky top-0 z-[1000] shadow">
+    <div class="max-w-[1500px] mx-auto px-4 py-2.5 flex items-center gap-4 flex-wrap">
+      <div class="flex items-center gap-2.5">
+        <div class="logo-pulse w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-emerald-500 grid place-items-center text-lg">🏙️</div>
+        <div>
+          <div class="font-extrabold tracking-tight text-lg leading-5">NagarPulse <span class="text-orange-400 font-semibold text-sm">नगरपल्स</span></div>
+          <div class="text-[11px] text-slate-400">Agentic civic intelligence for Indore · Build 2036</div>
+        </div>
+      </div>
+      <nav id="tabs" class="flex gap-1 bg-slate-800/80 rounded-xl p-1 text-sm">
+        <button data-tab="citizen" class="tab-btn active">📱 Citizen</button>
+        <button data-tab="command" class="tab-btn">🛰️ Command Centre</button>
+        <button data-tab="how" class="tab-btn">🧭 How it works</button>
+      </nav>
+      <div class="ml-auto flex items-center gap-2 text-[11px]">
+        <span id="pill-ai" class="pill bg-emerald-500/15 text-emerald-300">● Edge AI on-device</span>
+        <span id="pill-weather" class="pill bg-sky-500/15 text-sky-300">☁️ loading forecast…</span>
+        <button id="btn-settings" class="pill bg-slate-700 hover:bg-slate-600 text-slate-100">⚙️ Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1500px] mx-auto p-4">
+    <!-- CITIZEN -->
+    <section id="tab-citizen" class="tab">
+      <div class="grid lg:grid-cols-[400px_1fr] gap-4">
+        <div class="phone card overflow-hidden flex flex-col">
+          <div class="bg-emerald-700 text-white px-3 py-2.5 flex items-center gap-2">
+            <div class="w-9 h-9 rounded-full bg-white/20 grid place-items-center font-bold text-xs">IMC</div>
+            <div class="leading-4">
+              <div class="font-semibold text-sm">IMC Sahayak · NagarPulse</div>
+              <div class="text-[11px] opacity-80">WhatsApp · App · Voice | replies in your language</div>
+            </div>
+            <span class="ml-auto text-[10px] bg-white/15 rounded px-1.5 py-0.5">24×7</span>
+          </div>
+          <div id="chat" class="chat flex-1 h-[440px] overflow-y-auto p-3 space-y-2"></div>
+          <div class="p-2 border-t bg-white">
+            <div class="text-[10px] uppercase tracking-wide text-slate-400 mb-1">Try a sample</div>
+            <div id="chips" class="flex gap-1 flex-wrap mb-2"></div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-pin" class="icon-btn" title="Drop a GPS pin on the map">📍</button>
+              <input id="msg" class="flex-1 border border-slate-300 rounded-full px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Describe the issue… हिंदी / English / Hinglish" />
+              <button id="btn-mic" class="icon-btn" title="Speak (Hindi / English)">🎙️</button>
+              <button id="btn-send" class="icon-btn bg-emerald-600 text-white hover:bg-emerald-700" title="Send">➤</button>
+            </div>
+            <div id="pin-status" class="text-[11px] text-slate-500 mt-1 min-h-[16px]"></div>
+          </div>
+        </div>
+
+        <div class="space-y-4 min-w-0">
+          <div class="card p-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h2 class="font-bold text-slate-900">Multi-agent pipeline · live reasoning trace</h2>
+                <p class="text-xs text-slate-500">Every report flows through 7 specialised agents. Each decision is explainable and auditable.</p>
+              </div>
+              <span id="trace-total" class="text-xs font-mono bg-slate-100 rounded px-2 py-1">idle</span>
+            </div>
+            <div id="trace" class="mt-3 grid gap-2"></div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="card p-4">
+              <h3 class="font-bold text-slate-900 mb-2">🎫 Ticket &amp; work order</h3>
+              <div id="ticket" class="text-sm text-slate-500">Send a complaint to generate a ticket.</div>
+            </div>
+            <div class="card overflow-hidden relative">
+              <div id="mini-map" class="h-[300px]"></div>
+              <div id="mini-map-hint" class="absolute bottom-2 left-2 z-[500] text-[11px] bg-white/90 rounded px-2 py-1 shadow">Location appears here</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMAND CENTRE -->
+    <section id="tab-command" class="tab hidden">
+      <div id="kpis" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3"></div>
+      <div class="grid xl:grid-cols-[1fr_430px] gap-4 mt-4">
+        <div class="card overflow-hidden relative">
+          <div class="absolute z-[500] top-2 right-2 flex gap-1 flex-wrap justify-end">
+            <select id="map-cat" class="map-ctl"><option value="">All categories</option></select>
+            <label class="map-ctl"><input type="checkbox" id="map-open" checked /> Open only</label>
+            <label class="map-ctl"><input type="checkbox" id="map-hot" checked /> Predicted hotspots</label>
+          </div>
+          <div id="map" class="h-[580px]"></div>
+          <div class="absolute z-[500] bottom-2 left-2 bg-white/95 rounded-lg shadow px-2.5 py-1.5 text-[11px] flex gap-2 items-center">
+            <span class="dot" style="background:#dc2626"></span>P1 <span class="dot" style="background:#ea580c"></span>P2 <span class="dot" style="background:#ca8a04"></span>P3 <span class="dot" style="background:#16a34a"></span>P4 <span class="dot" style="background:#94a3b8"></span>Resolved <span class="ml-1 border-2 border-dashed border-red-500 rounded-full w-3 h-3 inline-block"></span>Hotspot
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="card p-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900">🧾 AI daily briefing</h3>
+              <button id="btn-brief" class="btn-sm">Generate</button>
+            </div>
+            <div id="briefing" class="text-sm text-slate-600 mt-2">Click Generate for the commissioner's briefing.</div>
+          </div>
+          <div class="card p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-slate-900">🔮 Predicted hotspots · next 48 h</h3>
+              <label class="text-[11px] flex items-center gap-1 cursor-pointer select-none bg-sky-50 text-sky-800 rounded px-2 py-1"><input type="checkbox" id="whatif" /> Monsoon what-if</label>
+            </div>
+            <div id="hotspots" class="mt-2 space-y-1.5"></div>
+          </div>
+          <div class="card p-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900">📡 Live intake feed</h3>
+              <button id="btn-feed" class="btn-sm">▶ Simulate city feed</button>
+            </div>
+            <div id="feed" class="mt-2 max-h-[200px] overflow-y-auto space-y-1 text-xs"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-4 mt-4">
+        <div class="card p-4"><h3 class="font-bold text-slate-900 mb-2">Open incidents by category</h3><div class="h-[230px]"><canvas id="ch-cat"></canvas></div></div>
+        <div class="card p-4"><h3 class="font-bold text-slate-900 mb-2">Reports vs unique incidents (14 days)</h3><div class="h-[230px]"><canvas id="ch-trend"></canvas></div></div>
+        <div class="card p-4"><h3 class="font-bold text-slate-900 mb-2">Department backlog &amp; SLA breaches</h3><div class="h-[230px]"><canvas id="ch-dept"></canvas></div></div>
+      </div>
+      <div class="grid xl:grid-cols-[1fr_400px] gap-4 mt-4">
+        <div class="card p-4 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-2">
+            <h3 class="font-bold text-slate-900 mr-auto">Incident queue</h3>
+            <input id="f-q" class="map-ctl w-40" placeholder="Search…" />
+            <select id="f-pri" class="map-ctl"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+            <select id="f-status" class="map-ctl"><option value="active">Active</option><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>
+            <select id="f-zone" class="map-ctl"><option value="">All zones</option></select>
+          </div>
+          <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+            <table class="w-full text-xs">
+              <thead class="text-left text-slate-500 sticky top-0 bg-white"><tr><th class="py-1.5">ID</th><th>Priority</th><th>Category</th><th>Locality</th><th>Reports</th><th>Dept / crew</th><th>SLA</th><th>Status</th></tr></thead>
+              <tbody id="tbl"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="font-bold text-slate-900">🧑‍⚖️ Human-in-the-loop review</h3>
+          <p class="text-[11px] text-slate-500 mb-2">Low-confidence AI decisions. Confirm or correct them; each correction retrains the on-device model instantly.</p>
+          <div id="review" class="space-y-2 max-h-[400px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="tab-how" class="tab hidden">
+      <div id="how"></div>
+    </section>
+  </main>
+
+  <!-- Incident drawer -->
+  <div id="drawer-bg" class="fixed inset-0 bg-slate-900/40 z-[1500] hidden"></div>
+  <aside id="drawer" class="fixed top-0 right-0 h-full w-full max-w-[560px] bg-white z-[1600] shadow-2xl translate-x-full transition-transform duration-300 overflow-y-auto"></aside>
+
+  <!-- Settings modal -->
+  <div id="modal" class="fixed inset-0 bg-slate-900/50 z-[2000] hidden grid place-items-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-5">
+      <div class="flex items-center justify-between mb-3"><h3 class="font-bold text-lg">Settings</h3><button id="modal-close" class="icon-btn">✕</button></div>
+      <div class="space-y-3 text-sm">
+        <div class="rounded-lg bg-emerald-50 text-emerald-900 p-3 text-xs">NagarPulse works <b>fully offline / without any API key</b> using on-device models. Optionally add your own LLM key for a second opinion on low-confidence cases and an LLM-written briefing. Keys stay in this browser only.</div>
+        <label class="block">LLM provider
+          <select id="s-provider" class="inp"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="compatible">OpenAI-compatible (Groq, OpenRouter, local…)</option></select>
+        </label>
+        <label class="block">API key <input id="s-key" type="password" class="inp" placeholder="optional; leave empty for edge-only mode" autocomplete="off" /></label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block">Model <input id="s-model" class="inp" placeholder="gemini-1.5-flash / gpt-4o-mini" /></label>
+          <label class="block">Base URL <input id="s-base" class="inp" placeholder="https://api.openai.com/v1" /></label>
+        </div>
+        <div class="flex gap-2 justify-between pt-2 border-t">
+          <button id="s-reset" class="btn-sm bg-rose-50 text-rose-700 hover:bg-rose-100">Reset demo data</button>
+          <div class="flex gap-2"><button id="s-clear" class="btn-sm">Clear key</button><button id="s-save" class="btn-sm bg-emerald-600 text-white hover:bg-emerald-700">Save</button></div>
+        </div>
+        <div id="s-model-info" class="text-[11px] text-slate-500"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[3000] space-y-2"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+{
+  "generatedAt": "2026-11-30T16:34:58.051Z",
+  "n": 160,
+  "node": "v25.6.1",
+  "model": {
+    "type": "Multinomial Naive Bayes (word + bigram + char 3-5-gram) + multilingual lexicon ensemble",
+    "trainExamples": 288,
+    "features": 15053,
+    "trainMs": 13.654415999999998
+  },
+  "classification": {
+    "nb": {
+      "accuracy": 0.88125,
+      "macroF1": 0.8816191749881708,
+      "byLang": {
+        "en": 0.875,
+        "hi": 0.8928571428571429,
+        "hinglish": 0.875
+      },
+      "reviewRate": 0.04375,
+      "errorsCaughtByReview": 0.21052631578947367,
+      "perCat": {
+        "garbage": {
+          "precision": 0.782608695652174,
+          "recall": 0.9,
+          "f1": 0.8372093023255814,
+          "support": 20
+        },
+        "drainage": {
+          "precision": 0.8636363636363636,
+          "recall": 0.95,
+          "f1": 0.9047619047619048,
+          "support": 20
+        },
+        "water": {
+          "precision": 0.8947368421052632,
+          "recall": 0.85,
+          "f1": 0.8717948717948718,
+          "support": 20
+        },
+        "roads": {
+          "precision": 0.8333333333333334,
+          "recall": 0.75,
+          "f1": 0.7894736842105262,
+          "support": 20
+        },
+        "streetlight": {
+          "precision": 1,
+          "recall": 0.9,
+          "f1": 0.9473684210526316,
+          "support": 20
+        },
+        "animals": {
+          "precision": 0.8095238095238095,
+          "recall": 0.85,
+          "f1": 0.8292682926829269,
+          "support": 20
+        },
+        "encroachment": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1": 0.9230769230769231,
+          "support": 20
+        },
+        "health": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.9500000000000001,
+          "support": 20
+        }
+      }
+    },
+    "lexicon": {
+      "accuracy": 0.75,
+      "macroF1": 0.7456708765377495,
+      "byLang": {
+        "en": 0.8214285714285714,
+        "hi": 0.7142857142857143,
+        "hinglish": 0.7083333333333334
+      },
+      "reviewRate": 0.23125,
+      "errorsCaughtByReview": 0.625,
+      "perCat": {
+        "garbage": {
+          "precision": 0.5666666666666667,
+          "recall": 0.85,
+          "f1": 0.68,
+          "support": 20
+        },
+        "drainage": {
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.7777777777777777,
+          "support": 20
+        },
+        "water": {
+          "precision": 0.76,
+          "recall": 0.95,
+          "f1": 0.8444444444444444,
+          "support": 20
+        },
+        "roads": {
+          "precision": 0.5555555555555556,
+          "recall": 1,
+          "f1": 0.7142857142857143,
+          "support": 20
+        },
+        "streetlight": {
+          "precision": 1,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "support": 20
+        },
+        "animals": {
+          "precision": 0.9285714285714286,
+          "recall": 0.65,
+          "f1": 0.7647058823529412,
+          "support": 20
+        },
+        "encroachment": {
+          "precision": 1,
+          "recall": 0.35,
+          "f1": 0.5185185185185185,
+          "support": 20
+        },
+        "health": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8,
+          "f1": 0.8421052631578948,
+          "support": 20
+        }
+      }
+    },
+    "ensemble": {
+      "accuracy": 0.90625,
+      "macroF1": 0.9072915289499984,
+      "byLang": {
+        "en": 0.9107142857142857,
+        "hi": 0.9107142857142857,
+        "hinglish": 0.8958333333333334
+      },
+      "reviewRate": 0.08125,
+      "errorsCaughtByReview": 0.4,
+      "perCat": {
+        "garbage": {
+          "precision": 0.8095238095238095,
+          "recall": 0.85,
+          "f1": 0.8292682926829269,
+          "support": 20
+        },
+        "drainage": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.9500000000000001,
+          "support": 20
+        },
+        "water": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 20
+        },
+        "roads": {
+          "precision": 0.782608695652174,
+          "recall": 0.9,
+          "f1": 0.8372093023255814,
+          "support": 20
+        },
+        "streetlight": {
+          "precision": 1,
+          "recall": 0.9,
+          "f1": 0.9473684210526316,
+          "support": 20
+        },
+        "animals": {
+          "precision": 0.9444444444444444,
+          "recall": 0.85,
+          "f1": 0.8947368421052632,
+          "support": 20
+        },
+        "encroachment": {
+          "precision": 1,
+          "recall": 0.9,
+          "f1": 0.9473684210526316,
+          "support": 20
+        },
+        "health": {
+          "precision": 0.9090909090909091,
+          "recall": 1,
+          "f1": 0.9523809523809523,
+          "support": 20
+        }
+      }
+    }
+  },
+  "confusion": {
+    "garbage": {
+      "garbage": 17,
+      "drainage": 0,
+      "water": 0,
+      "roads": 2,
+      "streetlight": 0,
+      "animals": 0,
+      "encroachment": 0,
+      "health": 1
+    },
+    "drainage": {
+      "garbage": 1,
+      "drainage": 19,
+      "water": 0,
+      "roads": 0,
+      "streetlight": 0,
+      "animals": 0,
+      "encroachment": 0,
+      "health": 0
+    },
+    "water": {
+      "garbage": 0,
+      "drainage": 1,
+      "water": 18,
+      "roads": 0,
+      "streetlight": 0,
+      "animals": 0,
+      "encroachment": 0,
+      "health": 1
+    },
+    "roads": {
+      "garbage": 1,
+      "drainage": 0,
+      "water": 1,
+      "roads": 18,
+      "streetlight": 0,
+      "animals": 0,
+      "encroachment": 0,
+      "health": 0
+    },
+    "streetlight": {
+      "garbage": 0,
+      "drainage": 0,
+      "water": 0,
+      "roads": 1,
+      "streetlight": 18,
+      "animals": 1,
+      "encroachment": 0,
+      "health": 0
+    },
+    "animals": {
+      "garbage": 2,
+      "drainage": 0,
+      "water": 1,
+      "roads": 0,
+      "streetlight": 0,
+      "animals": 17,
+      "encroachment": 0,
+      "health": 0
+    },
+    "encroachment": {
+      "garbage": 0,
+      "drainage": 0,
+      "water": 0,
+      "roads": 2,
+      "streetlight": 0,
+      "animals": 0,
+      "encroachment": 18,
+      "health": 0
+    },
+    "health": {
+      "garbage": 0,
+      "drainage": 0,
+      "water": 0,
+      "roads": 0,
+      "streetlight": 0,
+      "animals": 0,
+      "encroachment": 0,
+      "health": 20
+    }
+  },
+  "geo": {
+    "accuracy": 0.99375,
+    "recallWhenMentioned": 0.9897959183673469,
+    "falseLocalityRate": 0,
+    "withLoc": 98,
+    "noLoc": 62
+  },
+  "priority": {
+    "urgentRecall": 1,
+    "falseCriticalRate": 0,
+    "urgentN": 40,
+    "calmN": 120,
+    "levelCount": {
+      "P1": 20,
+      "P2": 25,
+      "P3": 100,
+      "P4": 15
+    }
+  },
+  "latency": {
+    "n": 800,
+    "p50": 0.6667500000000359,
+    "p95": 1.0062919999999167,
+    "p99": 1.2854999999999563,
+    "mean": 0.6917244749999988,
+    "throughputPerSec": 1423.5929840889016
+  },
+  "dedup": {
+    "gps": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 1,
+      "tn": 32,
+      "precision": 1,
+      "recall": 0.96875,
+      "f1": 0.9841269841269841
+    },
+    "text": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 1,
+      "tn": 32,
+      "precision": 1,
+      "recall": 0.96875,
+      "f1": 0.9841269841269841
+    },
+    "f1": 0.9841269841269841
+  }
+}
