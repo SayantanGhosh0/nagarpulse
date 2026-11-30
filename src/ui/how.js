@@ -3,33 +3,6 @@ import { AGENTS } from '../agents/orchestrator.js';
 import { store } from '../store.js';
 import { esc } from './common.js';
 
-export const ARCH_MERMAID = `flowchart TB
-  subgraph CH["Citizen channels · Hindi / English / Hinglish"]
-    direction LR
-    A1["📱 App / PWA"]:::c ~~~ A2["💬 WhatsApp / SMS"]:::c ~~~ A3["🎙️ Voice"]:::c ~~~ A4["☎️ 311 call-centre"]:::c
-  end
-  subgraph EDGE["NagarPulse agent mesh · runs on-device / at the edge · ~1 ms per report"]
-    direction LR
-    I["📥 Intake<br/>language · PII · hazards"]:::a --> C["🧠 Classifier<br/>Naive Bayes + lexicon"]:::a --> G["📍 Geo<br/>locality · POI · GPS"]:::a --> D["🧩 De-dup<br/>distance · time · text"]:::a --> P["⚖️ Priority<br/>explainable score"]:::a --> R["🚚 Routing<br/>dept · crew · SLA"]:::a --> S["💬 Response<br/>citizen's language"]:::a
-  end
-  subgraph OPS["IMC Command Centre"]
-    direction LR
-    M["🗺️ Live map + KPIs"]:::d ~~~ H["🔮 Hotspot prediction"]:::d ~~~ B["🧾 AI daily briefing"]:::d ~~~ Q["🧑‍⚖️ Human review"]:::d
-  end
-  W[("☁️ Open-Meteo<br/>rain forecast")]:::x
-  LLM[("✨ Optional BYOK LLM<br/>Gemini / OpenAI")]:::x
-  CH ==> I
-  S ==>|ticket · ETA · safety tip| CH
-  R ==> OPS
-  W -.-> P
-  W -.-> H
-  LLM -.->|low confidence only| C
-  Q -.->|online learning| C
-  classDef c fill:#ecfdf5,stroke:#10b981,color:#064e3b
-  classDef a fill:#fff7ed,stroke:#f97316,color:#7c2d12
-  classDef d fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
-  classDef x fill:#f8fafc,stroke:#94a3b8,color:#334155,stroke-dasharray:4 3`;
-
 let rendered = false;
 
 async function loadBenchmark() {
@@ -52,7 +25,7 @@ export async function renderHow() {
       <p class="text-slate-300 mt-2 max-w-4xl text-sm">Indore has been named India's cleanest city seven years running, and keeping that title depends on fast civic response. NagarPulse is a multilingual multi-agent AI. It understands complaints in Hindi, English and Hinglish, locates them, merges duplicates, ranks risk with explainable factors (including live rain forecasts), routes them to the right IMC department and crew with an SLA, and replies to the citizen in their own language. The command centre gets live situational awareness, predicted hotspots and a daily AI briefing. It works <b>offline and without any paid API</b>, so it can scale to every Tier-2/3 city in Bharat at near-zero cost.</p>
     </div>
     <div class="grid lg:grid-cols-[1.4fr_1fr] gap-4 mt-4">
-      <div class="card p-4"><h3 class="font-bold mb-2">Architecture</h3><div id="arch" class="mermaid text-xs">Loading diagram…</div></div>
+      <div class="card p-4"><h3 class="font-bold mb-2">Architecture</h3><a href="docs/diagrams/architecture.png" target="_blank"><img id="arch" src="docs/diagrams/architecture.png" alt="NagarPulse solution architecture" class="w-full rounded-lg border border-slate-200" /></a><div class="text-[11px] text-slate-400 mt-1">More: <a class="underline" href="docs/diagrams/process-flow.png" target="_blank">process flow</a> · <a class="underline" href="docs/diagrams/use-case.png" target="_blank">use-case diagram</a></div></div>
       <div class="card p-4">
         <h3 class="font-bold mb-2">The agent mesh</h3>
         <div class="space-y-2">${AGENTS.map((a) => `<div class="flex gap-2 text-sm"><span class="text-lg">${a.icon}</span><div><b>${a.name}</b><div class="text-xs text-slate-500">${esc(a.role)}</div></div></div>`).join('')}
@@ -86,12 +59,4 @@ export async function renderHow() {
       <tr><td>Pipeline latency p50 / p95</td><td class="text-right">${b.latency.p50.toFixed(2)} / ${b.latency.p95.toFixed(2)} ms</td></tr>
       <tr><td>Throughput (1 CPU core)</td><td class="text-right">${Math.round(b.latency.throughputPerSec).toLocaleString()} reports/s</td></tr>
     </tbody></table><div class="text-[10px] text-slate-400 mt-1">n=${b.n} held-out multilingual complaints · ${esc(b.generatedAt)}</div>` : 'Run <code>npm run bench</code> to generate results.';
-  try {
-    const mermaid = (await import('https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs')).default;
-    mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { curve: 'basis' } });
-    const { svg } = await mermaid.render('arch-svg', ARCH_MERMAID);
-    document.getElementById('arch').innerHTML = svg;
-  } catch (e) {
-    document.getElementById('arch').innerHTML = `<pre class="text-[10px] whitespace-pre-wrap">${esc(ARCH_MERMAID)}</pre>`;
-  }
 }

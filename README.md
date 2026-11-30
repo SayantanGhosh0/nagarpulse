@@ -1,10 +1,10 @@
 # 🏙️ NagarPulse · नगरपल्स
 
-**Agentic civic intelligence for Indore.** A multilingual, multi-agent AI takes a citizen's WhatsApp, voice or app complaint in Hindi, English or Hinglish. It understands the complaint, locates it, merges duplicates and ranks the risk with explainable factors (including live rain forecasts). It then routes the issue to the right Indore Municipal Corporation (IMC) department and crew with an SLA, and replies to the citizen in their own language. All of this takes about 1 ms, **on-device, with no paid API**.
+**Agentic civic intelligence for Indore.** A multilingual, multi-agent AI takes a citizen's WhatsApp, voice or app complaint in Hindi, English or Hinglish. It understands the complaint, locates it, merges duplicates and ranks the risk with explainable factors (including live rain forecasts). It then routes the issue to the right Indore Municipal Corporation (IMC) department and crew with an SLA, and replies to the citizen in their own language. All of this takes under 1 ms, **on-device, with no paid API**.
 
 > Build 2036 Hackathon · **Frontier 06 – The Rise of New India** (civic governance & clean urban infrastructure, starting with Indore) × **Frontier 01 – Applied AI & Agentic Intelligence**
 
-🔗 **Live demo:** https://sayantanghosh0.github.io/nagarpulse/ · 📊 [Benchmark report](benchmark/RESULTS.md)
+🔗 **Live demo:** https://sayantanghosh0.github.io/nagarpulse/ · 🎬 **[Demo video (captioned)](https://sayantanghosh0.github.io/nagarpulse/docs/demo/nagarpulse-demo.webm)** · 📊 [Benchmark report](benchmark/RESULTS.md) · 🗺️ Diagrams: [architecture](docs/diagrams/architecture.png) · [process flow](docs/diagrams/process-flow.png) · [use case](docs/diagrams/use-case.png)
 
 ![Citizen reports an open manhole in Hindi; seven agents triage it in ~9 ms](docs/screenshots/01-citizen-hindi-open-manhole.png)
 
@@ -36,7 +36,7 @@ NagarPulse is a **mesh of 7 specialised AI agents plus an insight agent**, coord
 2. **Duplicates are merged at intake.** One work order per real issue, and many reports means higher priority. Fewer wasted crew visits, a cleaner backlog.
 3. **Explainable priority.** Every score lists its reasons, for example "+30 open manhole, +10 within 220 m of a school, +18 rain forecast of 38 mm". That makes it auditable and fair.
 4. **Predictive and weather-aware.** Live Open-Meteo forecasts feed both prioritisation and 48-hour hotspot prediction. The monsoon what-if shows which incidents escalate before the rain arrives.
-5. **Edge-first and sovereign.** Training (≈12 ms) and inference (≈0.6 ms) run inside the browser. Edge mode makes no cloud calls, sends no citizen data off-device and has no per-request cost. An LLM is optional.
+5. **Edge-first and sovereign.** Training (≈14 ms) and inference (<1 ms p50) run inside the browser. Edge mode makes no cloud calls, sends no citizen data off-device and has no per-request cost. An LLM is optional.
 6. **Human-in-the-loop online learning.** Each officer correction retrains the model instantly.
 7. **Designed for Bharat.** It is a static web app that runs on low-end hardware and offline, and can be cloned to any Tier-2/3 city by swapping one locality file.
 
@@ -52,7 +52,18 @@ NagarPulse is a **mesh of 7 specialised AI agents plus an insight agent**, coord
 - 🗂️ **Incident drawer**: everything citizens said, the priority breakdown, routing, agent trace and timeline, with Start work / Resolve / Re-classify actions.
 - ⚙️ **Settings**: edge-only by default. Optional BYOK Gemini, OpenAI or any OpenAI-compatible endpoint, with timeouts and a safe fallback.
 
+## Screenshots
+| Citizen app (Hinglish, live wire → P1) | Command centre |
+|---|---|
+| ![Citizen](docs/screenshots/02-citizen-hinglish-live-wire.png) | ![Command centre](docs/screenshots/04-command-centre.png) |
+| **Monsoon what-if + AI briefing** | **Explainable incident drawer** |
+| ![What-if](docs/screenshots/06-monsoon-whatif-briefing.png) | ![Drawer](docs/screenshots/08-incident-drawer-explainability.png) |
+
 ## Architecture
+![NagarPulse architecture](docs/diagrams/architecture.png)
+
+<details><summary>Mermaid version</summary>
+
 ```mermaid
 flowchart TB
   subgraph CH["Citizen channels · Hindi / English / Hinglish"]
@@ -77,6 +88,9 @@ flowchart TB
   LLM -.->|low confidence only| C
   Q -.->|online learning| C
 ```
+</details>
+
+![Process flow](docs/diagrams/process-flow.png)
 
 ## Benchmark (held-out multilingual set, n = 160)
 The test set was written **independently of the training corpus**, by a separate author and process. It covers 8 categories with roughly one third each of English, Hindi (Devanagari) and Hinglish, and includes typos, code-mixing and ambiguous cases. The benchmark runs the **same ES modules the browser runs** (`npm run bench`).
@@ -91,9 +105,9 @@ The test set was written **independently of the training corpus**, by a separate
 | Critical-case recall: hazards ranked P1/P2 ¹ | 100% (first run: 67.5%) |
 | False-critical rate: non-hazard ranked P1 | 0.0% |
 | De-dup precision / recall / F1 (cross-lingual paraphrases) | 100% / 96.9% / 98.4% |
-| Full 7-agent pipeline latency p50 / p95 | 0.63 ms / 0.89 ms |
-| Throughput (single thread, laptop) | ~1,500 reports / second |
-| Model size / training time | 15k features · ≈12 ms in-browser |
+| Full 7-agent pipeline latency p50 / p95 | 0.67 ms / 1.01 ms |
+| Throughput (single thread, laptop) | ~1,400 reports / second |
+| Model size / training time | 15k features · ≈14 ms in-browser |
 | API cost in edge mode | ₹0 |
 
 ¹ The hazard vocabulary was expanded once after the first run (general inflections such as "bit", "गिर गई", "typhoid"), so treat 100% as optimistic. Full details, per-category scores and the ablation are in [benchmark/RESULTS.md](benchmark/RESULTS.md).
@@ -111,7 +125,9 @@ git clone https://github.com/SayantanGhosh0/nagarpulse.git
 cd nagarpulse
 npm start            # python3 -m http.server 8080  → open http://localhost:8080
 npm run bench        # regenerate benchmark/results.json + RESULTS.md
-npm i && npm run capture   # optional: screenshots via Playwright + local Chrome
+npm i && npm run capture   # optional: screenshots via Playwright + local Chrome (server must be running)
+npm run diagrams           # optional: render docs/diagrams.html → PNG
+npx playwright-core install ffmpeg && npm run demo   # optional: record the captioned demo video
 ```
 No build step, no API keys and no backend are needed.
 

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NagarPulse · Diagrams</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background: #e2e8f0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .canvas { width: 1600px; height: 900px; background: #fff; margin: 24px auto; position: relative; overflow: hidden; border-radius: 18px; }
+  .box { border-radius: 14px; padding: 10px 14px; border: 2px solid; background: #fff; }
+  .ch { border-color: #10b981; background: #ecfdf5; color: #064e3b; }
+  .ag { border-color: #f97316; background: #fff7ed; color: #7c2d12; }
+  .op { border-color: #3b82f6; background: #eff6ff; color: #1e3a8a; }
+  .ex { border-color: #94a3b8; background: #f8fafc; color: #334155; border-style: dashed; }
+  .ml { border-color: #a855f7; background: #faf5ff; color: #581c87; }
+  .t { font-weight: 800; font-size: 17px; }
+  .s { font-size: 12.5px; opacity: .85; line-height: 1.25; }
+  .arrow { font-size: 30px; color: #475569; font-weight: 900; line-height: 1; }
+  .lane-title { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .dia { margin: 0 22px; flex-shrink: 0; width: 112px; height: 112px; transform: rotate(45deg); border: 2px solid #f59e0b; background: #fffbeb; border-radius: 14px; display: grid; place-items: center; }
+  .dia > div { transform: rotate(-45deg); text-align: center; font-size: 13px; font-weight: 800; color: #78350f; line-height: 1.15; }
+  .uc { border-radius: 9999px; border: 2px solid #6366f1; background: #eef2ff; color: #312e81; padding: 9px 18px; font-size: 14px; font-weight: 700; text-align: center; }
+  .actor { text-align: center; font-weight: 800; color: #0f172a; }
+  .actor .fig { font-size: 54px; line-height: 1; }
+</style>
+</head>
+<body>
+
+<!-- ================= ARCHITECTURE ================= -->
+<div id="architecture" class="canvas p-8">
+  <div class="flex items-end justify-between">
+    <div>
+      <div class="text-xs font-bold tracking-widest text-orange-600 uppercase">NagarPulse · Solution architecture</div>
+      <div class="text-3xl font-extrabold text-slate-900">Edge-first multi-agent civic intelligence</div>
+    </div>
+    <div class="text-sm text-slate-500 text-right">7 agents + insight agent · &lt;1 ms p50 per report · ₹0 inference cost in edge mode</div>
+  </div>
+  <div class="grid grid-cols-[250px_40px_1fr_40px_300px] gap-3 mt-6 items-stretch">
+    <!-- channels -->
+    <div class="flex flex-col gap-3">
+      <div class="lane-title text-emerald-700">Citizen channels</div>
+      <div class="box ch"><div class="t">📱 Web app / PWA</div><div class="s">text · GPS pin · photo (roadmap)</div></div>
+      <div class="box ch"><div class="t">💬 WhatsApp / SMS</div><div class="s">WhatsApp Business API webhook</div></div>
+      <div class="box ch"><div class="t">🎙️ Voice</div><div class="s">Web Speech hi-IN / en-IN</div></div>
+      <div class="box ch"><div class="t">☎️ 311 call-centre</div><div class="s">agent-assisted intake</div></div>
+      <div class="box ch"><div class="t">🗣️ Hindi · English · Hinglish</div><div class="s">no category dropdowns</div></div>
+    </div>
+    <div class="grid place-items-center arrow">➜</div>
+    <!-- agent mesh -->
+    <div class="flex flex-col gap-3">
+      <div class="lane-title text-orange-700">NagarPulse agent mesh · on-device / edge</div>
+      <div class="box" style="border-color:#0f172a;background:#0f172a;color:#fff"><div class="t">🧭 Orchestrator</div><div class="s" style="opacity:.8">runs agents in sequence · records an explainable, auditable trace per decision · creates or merges incidents</div></div>
+      <div class="grid grid-cols-4 gap-3">
+        <div class="box ag"><div class="t">📥 1 · Intake</div><div class="s">language detect · PII redaction · hazards · urgency · duration</div></div>
+        <div class="box ag"><div class="t">🧠 2 · Classifier</div><div class="s">Naive Bayes + lexicon ensemble · 8 categories · confidence → review</div></div>
+        <div class="box ag"><div class="t">📍 3 · Geo</div><div class="s">GPS / locality / landmark / POI → lat-lng, zone, ward</div></div>
+        <div class="box ag"><div class="t">🧩 4 · De-dup</div><div class="s">category + 300 m + 72 h + text similarity → merge</div></div>
+        <div class="box ag"><div class="t">⚖️ 5 · Priority</div><div class="s">explainable 0–100: hazards, schools/hospitals, rain, crowd, recurrence</div></div>
+        <div class="box ag"><div class="t">🚚 6 · Routing</div><div class="s">IMC dept · zonal office · least-loaded crew · SLA · escalation</div></div>
+        <div class="box ag"><div class="t">💬 7 · Response</div><div class="s">reply in citizen's language · ticket · ETA · safety tips</div></div>
+        <div class="box ag" style="border-color:#e11d48;background:#fff1f2;color:#881337"><div class="t">🔮 Insight</div><div class="s">48 h hotspot prediction · monsoon what-if · daily briefing</div></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="box ml"><div class="t">🧪 On-device ML core</div><div class="s">Devanagari-aware normaliser · word + bigram + char 3–5-gram features · multinomial Naive Bayes (15k features, trains in ~14 ms) · online learning from officer corrections</div></div>
+        <div class="box ml"><div class="t">🗄️ State &amp; data</div><div class="s">incidents store (localStorage → PostGIS in prod) · Indore localities, POIs, zones · taxonomy + multilingual lexicons · SLA matrix</div></div>
+      </div>
+    </div>
+    <div class="grid place-items-center arrow">➜</div>
+    <!-- ops -->
+    <div class="flex flex-col gap-3">
+      <div class="lane-title text-blue-700">IMC command centre</div>
+      <div class="box op"><div class="t">🗺️ Live map + KPIs</div><div class="s">priority markers · SLA · duplicates merged</div></div>
+      <div class="box op"><div class="t">🔮 Predicted hotspots</div><div class="s">recency × trend × rain forecast</div></div>
+      <div class="box op"><div class="t">🧾 AI daily briefing</div><div class="s">for the Municipal Commissioner</div></div>
+      <div class="box op"><div class="t">🧑‍⚖️ Human-in-the-loop</div><div class="s">confirm / correct → model retrains instantly</div></div>
+      <div class="box op"><div class="t">🚚 Crew work orders</div><div class="s">start · resolve · citizen notified</div></div>
+    </div>
+  </div>
+  <div class="grid grid-cols-4 gap-3 mt-5">
+    <div class="box ex"><div class="t">☁️ Open-Meteo</div><div class="s">live 48 h rain forecast (free, no key) → Priority + Insight</div></div>
+    <div class="box ex"><div class="t">✨ Optional BYOK LLM</div><div class="s">Gemini / OpenAI-compatible · only for low-confidence cases · timeout + edge fallback</div></div>
+    <div class="box ex"><div class="t">🔌 Production integrations</div><div class="s">WhatsApp Business API · IMC 311 / Smart City ICCC · SMS gateway</div></div>
+    <div class="box ex"><div class="t">🌐 Hosting</div><div class="s">static site on GitHub Pages / CDN · agents portable to serverless edge functions</div></div>
+  </div>
+</div>
+
+<!-- ================= PROCESS FLOW ================= -->
+<div id="process-flow" class="canvas p-8">
+  <div class="text-xs font-bold tracking-widest text-orange-600 uppercase">NagarPulse · Process flow</div>
+  <div class="text-3xl font-extrabold text-slate-900">From a citizen's message to a resolved, learned-from incident</div>
+  <!-- row 1 -->
+  <div class="flex items-center gap-3 mt-8">
+    <div class="box ch w-[190px]"><div class="t">👤 Citizen reports</div><div class="s">text / voice / pin, any of 3 languages</div></div>
+    <div class="arrow">➜</div>
+    <div class="box ag w-[190px]"><div class="t">📥 Intake</div><div class="s">language · PII redaction · hazards · duration</div></div>
+    <div class="arrow">➜</div>
+    <div class="box ag w-[190px]"><div class="t">🧠 Classify</div><div class="s">NB + lexicon ensemble (+ LLM if low confidence)</div></div>
+    <div class="arrow">➜</div>
+    <div class="dia"><div>Confident?<br><span class="font-semibold text-[11px]">conf ≥ 0.5</span></div></div>
+    <div class="arrow">➜</div>
+    <div class="box ag w-[180px]"><div class="t">📍 Locate</div><div class="s">GPS / locality / landmark</div></div>
+    <div class="arrow">➜</div>
+    <div class="dia"><div>Location<br>found?</div></div>
+  </div>
+  <div class="flex mt-12 gap-3">
+    <div class="ml-[690px] box op w-[230px] text-center"><div class="t text-[15px]">⬇ no → 🧑‍⚖️ Human review queue</div><div class="s">officer confirms / corrects → online learning</div></div>
+    <div class="ml-[120px] box op w-[230px] text-center"><div class="t text-[15px]">⬇ no → 📍 ask for a pin</div><div class="s">reply asks citizen to share location</div></div>
+  </div>
+  <!-- row 2 -->
+  <div class="flex items-center gap-3 mt-10 justify-end">
+    <div class="box ag w-[200px]"><div class="t">💬 Reply</div><div class="s">ticket · ETA · safety tip in citizen's language</div></div>
+    <div class="arrow">⬅</div>
+    <div class="box ag w-[210px]"><div class="t">🚚 Route</div><div class="s">dept · zonal office · least-loaded crew · SLA · escalation</div></div>
+    <div class="arrow">⬅</div>
+    <div class="box ag w-[220px]"><div class="t">⚖️ Prioritise</div><div class="s">hazards + school/hospital + rain + crowd + recurrence → P1–P4</div></div>
+    <div class="arrow">⬅</div>
+    <div class="box ag w-[200px]"><div class="t">🧩 Merge</div><div class="s">link report, bump crowd severity</div></div>
+    <div class="text-center"><div class="text-xs font-bold text-slate-500">yes</div><div class="arrow">⬅</div></div>
+    <div class="dia"><div>Duplicate?<br><span class="font-semibold text-[11px]">300 m · 72 h</span></div></div>
+    <div class="arrow">⬅</div>
+    <div class="text-xs font-bold text-slate-500 w-[80px] text-center leading-4">⤴ location<br>found = yes</div>
+  </div>
+  <div class="text-sm text-slate-500 mt-3 text-right pr-[120px]">Duplicate = no → new incident goes straight to ⚖️ Prioritise</div>
+  <!-- row 3 -->
+  <div class="flex items-center gap-3 mt-8">
+    <div class="box op w-[220px]"><div class="t">🛰️ Command centre</div><div class="s">live map, KPIs, SLA timers</div></div>
+    <div class="arrow">➜</div>
+    <div class="box op w-[200px]"><div class="t">👷 Crew works</div><div class="s">start work · status updates</div></div>
+    <div class="arrow">➜</div>
+    <div class="box op w-[210px]"><div class="t">✅ Resolve</div><div class="s">proof uploaded · citizen notified · feedback</div></div>
+    <div class="arrow">➜</div>
+    <div class="box ag w-[240px]" style="border-color:#e11d48;background:#fff1f2;color:#881337"><div class="t">🔮 Insight agent</div><div class="s">hotspots (48 h) · monsoon what-if · daily briefing</div></div>
+    <div class="arrow">➜</div>
+    <div class="box ml w-[250px]"><div class="t">♻️ Pre-position crews</div><div class="s">prevent the next overflow before the rain arrives</div></div>
+  </div>
+  <div class="absolute bottom-6 left-8 right-8 flex justify-between text-sm text-slate-500">
+    <span>⏱️ Steps 1–7 run in &lt;1 ms (p50 0.67 ms) on-device</span><span>🔐 PII redacted at intake · every decision traced</span><span>🧑‍⚖️ Low-confidence → human, never silently wrong</span>
+  </div>
+</div>
+
+<!-- ================= USE CASE ================= -->
+<div id="use-case" class="canvas p-8">
+  <div class="text-xs font-bold tracking-widest text-orange-600 uppercase">NagarPulse · Use-case diagram</div>
+  <div class="text-3xl font-extrabold text-slate-900">Who uses NagarPulse, and for what</div>
+  <div class="grid grid-cols-[170px_1fr_170px] gap-6 mt-8 h-[720px]">
+    <div class="flex flex-col justify-around">
+      <div class="actor"><div class="fig">🧑‍🤝‍🧑</div>Citizen<div class="text-xs font-normal text-slate-500">Hindi / English / Hinglish</div></div>
+      <div class="actor"><div class="fig">👷</div>Field crew<div class="text-xs font-normal text-slate-500">SWM · Drainage · Water …</div></div>
+    </div>
+    <div class="relative border-4 border-slate-800 rounded-[28px] p-6">
+      <div class="absolute -top-4 left-8 bg-white px-3 text-lg font-extrabold">NagarPulse system boundary</div>
+      <div class="grid grid-cols-2 gap-x-10 gap-y-4 h-full content-center">
+        <div class="uc" style="border-color:#10b981;background:#ecfdf5;color:#064e3b">Report issue by text / voice / GPS pin</div>
+        <div class="uc">Monitor live map, KPIs &amp; SLA timers</div>
+        <div class="uc" style="border-color:#10b981;background:#ecfdf5;color:#064e3b">Get acknowledgement + ETA in own language</div>
+        <div class="uc">Review / correct AI classification (retrains model)</div>
+        <div class="uc" style="border-color:#10b981;background:#ecfdf5;color:#064e3b">Track complaint &amp; get resolution notice</div>
+        <div class="uc">Inspect explainable priority &amp; agent trace</div>
+        <div class="uc" style="border-color:#10b981;background:#ecfdf5;color:#064e3b">Receive safety tips for hazards</div>
+        <div class="uc" style="border-color:#e11d48;background:#fff1f2;color:#881337">Read AI daily briefing</div>
+        <div class="uc" style="border-color:#f97316;background:#fff7ed;color:#7c2d12">Receive auto-routed work order (dept, crew, SLA)</div>
+        <div class="uc" style="border-color:#e11d48;background:#fff1f2;color:#881337">View predicted hotspots &amp; run monsoon what-if</div>
+        <div class="uc" style="border-color:#f97316;background:#fff7ed;color:#7c2d12">Start work / resolve with proof</div>
+        <div class="uc" style="border-color:#e11d48;background:#fff1f2;color:#881337">Re-allocate crews across zones</div>
+        <div class="col-span-2 grid grid-cols-7 gap-2 mt-2 text-center text-[12px] font-bold text-orange-800">
+          <div class="box ag py-1">📥 Intake</div><div class="box ag py-1">🧠 Classify</div><div class="box ag py-1">📍 Geo</div><div class="box ag py-1">🧩 De-dup</div><div class="box ag py-1">⚖️ Priority</div><div class="box ag py-1">🚚 Routing</div><div class="box ag py-1">💬 Response</div>
+        </div>
+        <div class="col-span-2 text-center text-xs text-slate-500 -mt-2">«include» AI agent pipeline behind every citizen report</div>
+      </div>
+    </div>
+    <div class="flex flex-col justify-around">
+      <div class="actor"><div class="fig">🧑‍💼</div>Zonal / ward officer<div class="text-xs font-normal text-slate-500">operations &amp; review</div></div>
+      <div class="actor"><div class="fig">🏛️</div>Municipal Commissioner<div class="text-xs font-normal text-slate-500">strategy &amp; resources</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

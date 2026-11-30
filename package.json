@@ -8,6 +8,7 @@
     "start": "python3 -m http.server 8080",
     "bench": "node benchmark/run.mjs",
     "capture": "node scripts/capture.mjs",
+    "diagrams": "node scripts/diagrams.mjs",
     "demo": "node scripts/record-demo.mjs"
   },
   "license": "MIT",
