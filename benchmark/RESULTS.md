@@ -1,6 +1,6 @@
 # NagarPulse benchmark results
 
-Generated 2026-11-30T16:34:58.051Z on Node v25.6.1. The benchmark runs the **same ES modules the browser runs**, with no network and no LLM.
+Generated 2026-11-30T17:17:49.548Z on Node v25.6.1. The benchmark runs the **same ES modules the browser runs**, with no network and no LLM.
 
 The held-out set has **160 multilingual complaints** (≈⅓ English, ⅓ Hindi in Devanagari, ⅓ Hinglish). It was written independently of the training corpus and includes typos, code-mixing and deliberately ambiguous cases.
 
@@ -10,7 +10,7 @@ The held-out set has **160 multilingual complaints** (≈⅓ English, ⅓ Hindi 
 | Model | Multinomial Naive Bayes (word + bigram + char 3-5-gram) + multilingual lexicon ensemble |
 | Training examples | 288 |
 | Features | 15,053 |
-| Training time | 13.7 ms (on-device, at page load) |
+| Training time | 12.8 ms (on-device, at page load) |
 
 ## Category classification (8 classes)
 | Method | Accuracy | Macro-F1 | English | Hindi | Hinglish |
@@ -43,11 +43,11 @@ Human-in-the-loop: 8.1% of cases are flagged for officer review (low confidence)
 ## Priority agent (safety-critical detection)
 | Metric | Value |
 |---|---|
-| Critical-case recall: hazard complaints ranked P1/P2 (n=40) | 100.0% |
+| Critical-case recall: hazard complaints ranked P1/P2, daytime (n=40) | 97.5% |
 | False-critical rate: non-hazard complaints ranked P1 (n=120) | 0.0% |
-| Priority distribution | P1: 20, P2: 25, P3: 100, P4: 15 |
+| Priority distribution | P1: 20, P2: 24, P3: 91, P4: 25 |
 
-> Transparency note: the first benchmark run scored **67.5%** critical-case recall. We then expanded the hazard vocabulary once, adding general terms and inflections such as "bit", "son", "गिर गई", "typhoid", "leaning pole" and "ढक्कन टूटा", and limited the animal-attack cue to animal complaints. That pass was informed by the test-set misses, so treat 100% as an optimistic upper bound. The false-critical rate stayed at 0%.
+> Transparency note: the first benchmark run scored **67.5%** critical-case recall. We then expanded the hazard vocabulary once, adding general terms and inflections such as "bit", "son", "गिर गई", "typhoid", "leaning pole" and "ढक्कन टूटा", and limited the animal-attack cue to animal complaints. That pass was informed by the test-set misses, so treat the current figure as optimistic. The false-critical rate stayed at 0%. Priority is evaluated at 12:00 so the run is reproducible. At night, streetlight complaints get an extra safety bonus (100% recall at 22:00).
 
 ## De-duplication agent
 Each of 16 incidents is described by 3 differently-worded reports (often in different languages). There are 2 hard negatives per incident: the same category about 1 km away, and a different category at the same spot.
@@ -59,10 +59,10 @@ Each of 16 incidents is described by 3 differently-worded reports (often in diff
 ## Performance (full 7-agent pipeline, 150 live incidents in memory)
 | Metric | Value |
 |---|---|
-| Latency p50 | 0.67 ms |
-| Latency p95 | 1.01 ms |
-| Latency p99 | 1.29 ms |
-| Throughput (single thread) | 1,424 reports / second |
+| Latency p50 | 0.65 ms |
+| Latency p95 | 0.93 ms |
+| Latency p99 | 1.12 ms |
+| Throughput (single thread) | 1,461 reports / second |
 | Network calls / API cost | 0 / ₹0 (edge mode) |
 
 Reproduce with `npm run bench`.

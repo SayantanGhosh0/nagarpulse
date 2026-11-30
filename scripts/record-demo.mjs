@@ -11,8 +11,8 @@ mkdirSync(TMP, { recursive: true });
 const CHROME = process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => existsSync(p));
 const W = 1440, H = 810;
 
-// Headed mode: Chrome's new headless screencast can crop the bottom of the frame.
-const browser = await chromium.launch({ executablePath: CHROME, headless: process.env.HEADLESS === '1', args: [`--window-size=${W},${H + 240}`] });
+// An explicit window size equal to the viewport avoids a cropped / grey-padded screencast in new headless mode.
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: [`--window-size=${W},${H}`] });
 const context = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: TMP, size: { width: W, height: H } } });
 const page = await context.newPage();
 const wait = (ms) => page.waitForTimeout(ms);
@@ -21,7 +21,7 @@ const overlay = async () => page.evaluate(() => {
   if (document.getElementById('cap')) return;
   const c = document.createElement('div');
   c.id = 'cap';
-  c.style.cssText = 'position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:99999;background:rgba(15,23,42,.92);color:#fff;padding:12px 22px;border-radius:14px;font:600 20px/1.35 ui-sans-serif,system-ui;max-width:1100px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .25s';
+  c.style.cssText = 'position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99999;background:rgba(15,23,42,.92);color:#fff;padding:12px 22px;border-radius:14px;font:600 20px/1.35 ui-sans-serif,system-ui;max-width:1100px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .25s';
   document.body.appendChild(c);
 });
 const cap = async (text, ms = 0) => { await overlay(); await page.evaluate((t) => { const c = document.getElementById('cap'); c.style.opacity = t ? '1' : '0'; if (t) c.innerHTML = t; }, text); if (ms) await wait(ms); };
@@ -38,9 +38,8 @@ const card = async (html, ms) => {
 };
 const typeMsg = async (text) => { await page.click('#msg'); await page.type('#msg', text, { delay: 28 }); await wait(300); await page.press('#msg', 'Enter'); };
 
+// Fresh context = empty localStorage, so no reload is needed (a reload can shrink the screencast frame).
 await page.goto(BASE + '#citizen', { waitUntil: 'networkidle' });
-await page.evaluate(() => localStorage.clear());
-await page.reload({ waitUntil: 'networkidle' });
 await wait(800);
 
 await card(`<div><div style="font-size:64px">🏙️</div><div style="font-size:54px;font-weight:800;margin-top:8px">NagarPulse <span style="color:#fb923c">नगरपल्स</span></div>
@@ -88,7 +87,7 @@ const fix = page.locator('#review select[data-fix]').first();
 if (await fix.count()) { const opts = await fix.locator('option').allTextContents(); await fix.selectOption({ index: Math.min(1, opts.length - 1) }); }
 await wait(3500);
 
-await cap('📈 Benchmarked on a held-out Hindi / English / Hinglish set: <b>90.6% accuracy · 99.4% locality · 98.4% de-dup F1 · 0.6 ms p50 · ₹0 API cost</b>', 300);
+await cap('📈 Benchmarked on a held-out Hindi / English / Hinglish set: <b>90.6% accuracy · 99.4% locality · 98.4% de-dup F1 · &lt;1 ms p50 · ₹0 API cost</b>', 300);
 await page.click('[data-tab="how"]');
 await wait(2500);
 await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'smooth' }));

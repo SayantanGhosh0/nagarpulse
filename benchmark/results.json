@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T16:34:58.051Z",
+  "generatedAt": "2026-11-30T17:17:49.548Z",
   "n": 160,
   "node": "v25.6.1",
   "model": {
     "type": "Multinomial Naive Bayes (word + bigram + char 3-5-gram) + multilingual lexicon ensemble",
     "trainExamples": 288,
     "features": 15053,
-    "trainMs": 13.654415999999998
+    "trainMs": 12.798249999999996
   },
   "classification": {
     "nb": {
@@ -283,24 +283,24 @@
     "noLoc": 62
   },
   "priority": {
-    "urgentRecall": 1,
+    "urgentRecall": 0.975,
     "falseCriticalRate": 0,
     "urgentN": 40,
     "calmN": 120,
     "levelCount": {
       "P1": 20,
-      "P2": 25,
-      "P3": 100,
-      "P4": 15
+      "P2": 24,
+      "P3": 91,
+      "P4": 25
     }
   },
   "latency": {
     "n": 800,
-    "p50": 0.6667500000000359,
-    "p95": 1.0062919999999167,
-    "p99": 1.2854999999999563,
-    "mean": 0.6917244749999988,
-    "throughputPerSec": 1423.5929840889016
+    "p50": 0.6549159999999574,
+    "p95": 0.93487499999992,
+    "p99": 1.1200000000000045,
+    "mean": 0.674913851249999,
+    "throughputPerSec": 1461.4371270338238
   },
   "dedup": {
     "gps": {

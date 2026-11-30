@@ -69,10 +69,12 @@ const geo = { accuracy: geoOk / TESTSET.length, recallWhenMentioned: withLocOk /
 
 // ---------- priority (isolated context, dry weather) ----------
 const baseCtx = () => { let s = 1; return { model, incidents: [], weather: { next24hMm: 0, next48hMm: 0 }, llm: null, now: Date.now(), seq: () => s++ }; };
+// Evaluated at 12:00 local time so the result doesn't depend on when the benchmark runs (streetlights get a night-time bonus).
+const NOON = (() => { const d = new Date(); d.setHours(12, 0, 0, 0); return d.getTime(); })();
 let urgentN = 0, urgentHit = 0, calmN = 0, calmP1 = 0;
 const levelCount = { P1: 0, P2: 0, P3: 0, P4: 0 };
 for (const ex of TESTSET) {
-  const res = await processReport({ text: ex.t }, baseCtx());
+  const res = await processReport({ text: ex.t }, { ...baseCtx(), now: NOON });
   const lv = res.incident.priority.level;
   levelCount[lv]++;
   if (ex.u) { urgentN++; if (lv === 'P1' || lv === 'P2') urgentHit++; } else { calmN++; if (lv === 'P1') calmP1++; }
@@ -185,11 +187,11 @@ ${CATEGORIES.map((c) => { const v = E.perCat[c.id]; return `| ${c.label} | ${pct
 ## Priority agent (safety-critical detection)
 | Metric | Value |
 |---|---|
-| Critical-case recall: hazard complaints ranked P1/P2 (n=${priority.urgentN}) | ${pct(priority.urgentRecall)} |
+| Critical-case recall: hazard complaints ranked P1/P2, daytime (n=${priority.urgentN}) | ${pct(priority.urgentRecall)} |
 | False-critical rate: non-hazard complaints ranked P1 (n=${priority.calmN}) | ${pct(priority.falseCriticalRate)} |
 | Priority distribution | ${Object.entries(priority.levelCount).map(([k, v]) => `${k}: ${v}`).join(', ')} |
 
-> Transparency note: the first benchmark run scored **67.5%** critical-case recall. We then expanded the hazard vocabulary once, adding general terms and inflections such as "bit", "son", "गिर गई", "typhoid", "leaning pole" and "ढक्कन टूटा", and limited the animal-attack cue to animal complaints. That pass was informed by the test-set misses, so treat 100% as an optimistic upper bound. The false-critical rate stayed at 0%.
+> Transparency note: the first benchmark run scored **67.5%** critical-case recall. We then expanded the hazard vocabulary once, adding general terms and inflections such as "bit", "son", "गिर गई", "typhoid", "leaning pole" and "ढक्कन टूटा", and limited the animal-attack cue to animal complaints. That pass was informed by the test-set misses, so treat the current figure as optimistic. The false-critical rate stayed at 0%. Priority is evaluated at 12:00 so the run is reproducible. At night, streetlight complaints get an extra safety bonus (100% recall at 22:00).
 
 ## De-duplication agent
 Each of ${DUP_GROUPS.length} incidents is described by 3 differently-worded reports (often in different languages). There are 2 hard negatives per incident: the same category about 1 km away, and a different category at the same spot.

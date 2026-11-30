@@ -36,7 +36,7 @@ NagarPulse is a **mesh of 7 specialised AI agents plus an insight agent**, coord
 2. **Duplicates are merged at intake.** One work order per real issue, and many reports means higher priority. Fewer wasted crew visits, a cleaner backlog.
 3. **Explainable priority.** Every score lists its reasons, for example "+30 open manhole, +10 within 220 m of a school, +18 rain forecast of 38 mm". That makes it auditable and fair.
 4. **Predictive and weather-aware.** Live Open-Meteo forecasts feed both prioritisation and 48-hour hotspot prediction. The monsoon what-if shows which incidents escalate before the rain arrives.
-5. **Edge-first and sovereign.** Training (≈14 ms) and inference (<1 ms p50) run inside the browser. Edge mode makes no cloud calls, sends no citizen data off-device and has no per-request cost. An LLM is optional.
+5. **Edge-first and sovereign.** Training (≈13 ms) and inference (<1 ms p50) run inside the browser. Edge mode makes no cloud calls, sends no citizen data off-device and has no per-request cost. An LLM is optional.
 6. **Human-in-the-loop online learning.** Each officer correction retrains the model instantly.
 7. **Designed for Bharat.** It is a static web app that runs on low-end hardware and offline, and can be cloned to any Tier-2/3 city by swapping one locality file.
 
@@ -102,18 +102,18 @@ The test set was written **independently of the training corpus**, by a separate
 | Accuracy by language, English / Hindi / Hinglish | 91.1% / 91.1% / 89.6% |
 | Locality extraction accuracy (incl. "no locality" cases) | 99.4% |
 | False locality when none is mentioned | 0.0% |
-| Critical-case recall: hazards ranked P1/P2 ¹ | 100% (first run: 67.5%) |
+| Critical-case recall: hazards ranked P1/P2, daytime ¹ | 97.5% (first run: 67.5%) |
 | False-critical rate: non-hazard ranked P1 | 0.0% |
 | De-dup precision / recall / F1 (cross-lingual paraphrases) | 100% / 96.9% / 98.4% |
-| Full 7-agent pipeline latency p50 / p95 | 0.67 ms / 1.01 ms |
-| Throughput (single thread, laptop) | ~1,400 reports / second |
-| Model size / training time | 15k features · ≈14 ms in-browser |
+| Full 7-agent pipeline latency p50 / p95 | 0.65 ms / 0.93 ms |
+| Throughput (single thread, laptop) | ~1,460 reports / second |
+| Model size / training time | 15k features · ≈13 ms in-browser |
 | API cost in edge mode | ₹0 |
 
-¹ The hazard vocabulary was expanded once after the first run (general inflections such as "bit", "गिर गई", "typhoid"), so treat 100% as optimistic. Full details, per-category scores and the ablation are in [benchmark/RESULTS.md](benchmark/RESULTS.md).
+¹ The hazard vocabulary was expanded once after the first run (general inflections such as "bit", "गिर गई", "typhoid"), so treat 97.5% as optimistic. Priority is evaluated at 12:00 so the run is reproducible; at night, streetlight complaints get an extra safety bonus. Full details, per-category scores and the ablation are in [benchmark/RESULTS.md](benchmark/RESULTS.md).
 
 ## Tech stack
-- **Frontend:** vanilla JavaScript ES modules (no build step), Tailwind CSS, Leaflet + OpenStreetMap, Chart.js, Mermaid
+- **Frontend:** vanilla JavaScript ES modules (no build step), Tailwind CSS, Leaflet + OpenStreetMap, Chart.js (diagrams are HTML/CSS rendered to PNG with Playwright)
 - **AI / ML (on-device):** custom multinomial Naive Bayes over word, bigram and char-n-gram features; a multilingual lexicon ensemble; rule- and geo-based agents; Web Speech API for Hindi/English voice
 - **Data and APIs:** Open-Meteo forecast API (free, no key); optional BYOK LLM (Gemini or OpenAI-compatible)
 - **Tooling:** Node.js benchmark harness, Playwright (screenshots and demo video)
